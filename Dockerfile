@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend codebase
-COPY backend/ ./backend/
+# Copy repo root into backend/ subdir to preserve module import paths
+COPY . ./backend/
 
 # Set Python Path to resolve modules
 ENV PYTHONPATH=/app
